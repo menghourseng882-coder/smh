@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores organizational settings and contact info for the user's institution",
+      "type": "object",
+      "properties": {
+        "orgNameKh": { "type": "string", "description": "Name of school in Khmer" },
+        "orgNameEn": { "type": "string", "description": "Name of school in English" },
+        "logoUrl": { "type": "string", "description": "Logo URL or abbreviation character" },
+        "address": { "type": "string", "description": "Campus address text" },
+        "phone": { "type": "string", "description": "School contact telephone list" },
+        "email": { "type": "string", "description": "School contact email address" },
+        "website": { "type": "string", "description": "School web link" }
+      },
+      "required": ["orgNameKh", "orgNameEn"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "Delineates a registered student class, course hours, teacher, and tuition rate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Primary unique key identifier" },
+        "name": { "type": "string", "description": "Title of the class" },
+        "teacher": { "type": "string", "description": "Instructor full name" },
+        "schedule": { "type": "string", "description": "Days and timing constraints" },
+        "defaultFee": { "type": "number", "description": "Default base cost per month for the class" },
+        "description": { "type": "string", "description": "Notes or curriculum topics" }
+      },
+      "required": ["id", "name", "defaultFee"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Information on student enrollment details linked to their assigned class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Primary student identification key" },
+        "name": { "type": "string", "description": "Student's full name" },
+        "gender": { "type": "string", "description": "Gender enumeration value" },
+        "phone": { "type": "string", "description": "Primary telephone contact number" },
+        "classId": { "type": "string", "description": "Reference key of the class associated with" },
+        "className": { "type": "string", "description": "Title of the associated class" },
+        "registeredDate": { "type": "string", "description": "ISO date string representing enrollment day" }
+      },
+      "required": ["id", "name", "gender", "classId"]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Individual line item in an invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "total": { "type": "number" }
+      },
+      "required": ["id", "description", "price", "quantity", "total"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Tracks student tuition billing invoices and payments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Invoice number reference ID" },
+        "studentId": { "type": "string", "description": "Linked student identifier key" },
+        "studentName": { "type": "string", "description": "Student's name copy of record" },
+        "gender": { "type": "string", "description": "Copy of student gender record" },
+        "phone": { "type": "string", "description": "Copy of student telephone contact" },
+        "classId": { "type": "string", "description": "Class identifier corresponding to study topic" },
+        "className": { "type": "string", "description": "Class name of record" },
+        "date": { "type": "string", "description": "ISO format date of invoice creation" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "studentId", "classId", "date", "total", "paidAmount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/org": {
+      "schema": "UserProfile",
+      "description": "User's school settings"
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": "Class",
+      "description": "Standard classes created by the user"
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": "Student",
+      "description": "Students enrolled under the user"
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Student tuition invoice documents"
+    }
+  }
+}

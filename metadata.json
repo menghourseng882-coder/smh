@@ -1,0 +1,6 @@
+{
+  "name": "Student Invoice and Class Roster",
+  "description": "A professional invoice generator for student payments that automatically organizes students into their designated class tables and tracks active payment histories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
